@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LOFT — Private Event Loft | Queen West, Toronto</title>
+
+  <!-- Retro 70s/80s Arcade & Geometric Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF5E6',
+            'cream-warm': '#F4EBD4',
+            ink: '#1E1815',
+            'ink-soft': '#4A3F3A',
+            vermilion: '#E63928',
+            tangerine: '#F37324',
+            mustard: '#F4B41A',
+            teal: '#009B9E',
+            cobalt: '#1D4E89',
+            uvdark: '#140E2B',
+            uvglow: '#B5179E',
+            uvcyan: '#00F5D4',
+          },
+          fontFamily: {
+            display: ['Bungee', 'Impact', 'sans-serif'],
+            arcade: ['Silkscreen', 'monospace'],
+            sans: ['Space Grotesk', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base vintage cream paper background with subtle retro dot grain */
+    html, body {
+      background-color: #FBF5E6;
+      background-image: radial-gradient(rgba(30, 24, 21, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1E1815;
+      font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar on horizontal mobile nav while keeping touch scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Anchor offset for sticky retro pill nav */
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Atari / Coleco 5-color sunset rainbow bar */
+    .rainbow-bar {
+      display: flex;
+      width: 100%;
+      overflow: hidden;
+    }
+    .rainbow-bar > span {
+      flex: 1;
+      display: block;
+    }
+
+    /* Tactile retro game-box card styling */
+    .retro-box {
+      border: 2px solid #1E1815;
+      box-shadow: 4px 4px 0px #1E1815;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .retro-box-interactive:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #1E1815;
+    }
+    .retro-box-interactive:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #1E1815;
+    }
+
+    /* Tactile retro pill button */
+    .retro-pill {
+      border: 2px solid #1E1815;
+      box-shadow: 2px 2px 0px #1E1815;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .retro-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #1E1815;
+    }
+    .retro-pill:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #1E1815;
+    }
+
+    /* Strict uncropped, natural aspect ratio rule for every photograph */
+    .brochure-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body class="text-ink selection:bg-mustard selection:text-ink">
+
+  <!-- Top Atari/Coleco Rainbow Trim -->
+  <div class="rainbow-bar h-2.5 border-b-2 border-ink" aria-hidden="true">
+    <span class="bg-vermilion"></span>
+    <span class="bg-tangerine"></span>
+    <span class="bg-mustard"></span>
+    <span class="bg-teal"></span>
+    <span class="bg-cobalt"></span>
+  </div>
+
+  <!-- Sticky Quick-Jump Retro Navigation Bar -->
+  <nav aria-label="Zone navigation" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-2 border-ink">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-2.5">
+        <a href="#overview" class="font-display text-base sm:text-lg tracking-wider text-vermilion shrink-0 hover:text-cobalt transition-colors">
+          THE LOFT
+        </a>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 pr-1">
+          <a href="#overview" class="retro-pill bg-white hover:bg-mustard text-ink font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">Overview</a>
+          <a href="#entrance" class="retro-pill bg-white hover:bg-vermilion hover:text-white text-ink font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">Entrance</a>
+          <a href="#bar-kitchen" class="retro-pill bg-white hover:bg-tangerine hover:text-white text-ink font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">Bar &amp; Kitchen</a>
+          <a href="#lounge" class="retro-pill bg-white hover:bg-mustard text-ink font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">Lounge</a>
+          <a href="#arcade" class="retro-pill bg-white hover:bg-teal hover:text-white text-ink font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">Arcade</a>
+          <a href="#uv-room" class="retro-pill bg-uvdark hover:bg-uvglow text-uvcyan font-arcade text-[10px] sm:text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap">UV Room</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Continuous Vertical Scroll Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14 sm:space-y-20">
+
+    <!-- ===================================================================== -->
+    <!-- OVERVIEW / MASTHEAD & HERO                                            -->
+    <!-- ===================================================================== -->
+    <section id="overview" class="space-y-8">
+
+      <!-- Retro Game-Box Masthead -->
+      <header class="retro-box bg-white rounded-xl overflow-hidden">
+        <!-- Bold Multi-Color Sunset Header Band -->
+        <div class="rainbow-bar h-3.5 border-b-2 border-ink" aria-hidden="true">
+          <span class="bg-vermilion"></span>
+          <span class="bg-tangerine"></span>
+          <span class="bg-mustard"></span>
+          <span class="bg-teal"></span>
+          <span class="bg-cobalt"></span>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block font-arcade text-[11px] sm:text-xs bg-ink text-mustard px-3 py-1 rounded border-2 border-ink tracking-wide">
+              NOW OPEN &bull; QUEEN WEST &bull; 2ND FLOOR
+            </span>
+            <span class="inline-block font-arcade text-[11px] sm:text-xs bg-teal text-white px-3 py-1 rounded border-2 border-ink tracking-wide">
+              FREE PLAY
+            </span>
+            <span class="inline-block font-arcade text-[11px] sm:text-xs bg-vermilion text-white px-3 py-1 rounded border-2 border-ink tracking-wide">
+              UP TO 50 GUESTS
+            </span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-7xl tracking-wide text-ink leading-none drop-shadow-[3px_3px_0px_#F4B41A]">
+            THE LOFT
+          </h1>
+
+          <p class="text-lg sm:text-2xl font-bold text-ink leading-snug max-w-3xl">
+            A brand-new private event loft built for gatherings, celebrations, and nights that run past last call.
+          </p>
+
+          <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-4xl">
+            Step upstairs to your own private second-floor loft in the heart of Queen West. Built for up to 50 guests&mdash;no shared spaces, no velvet ropes, and no venue markups. Just your crew, a glowing glass-block bar, a dedicated sound system, and a full floor of free-play vintage arcade games.
+          </p>
+        </div>
+      </header>
+
+      <!-- Hero Photo Card -->
+      <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 sm:p-3.5 cursor-zoom-in group" data-lightbox>
+        <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+          <img
+            src="South East Corner view North.jpeg"
+            alt="Open concept layout of The Loft"
+            class="brochure-img"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x800/F4EBD4/1E1815?text=South+East+Corner+view+North.jpeg';"
+          >
+        </div>
+        <figcaption class="pt-3 px-1 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm sm:text-base font-bold text-ink">Open concept layout</span>
+          <span class="font-arcade text-[10px] sm:text-xs bg-cream-warm text-ink px-2 py-0.5 rounded border border-ink group-hover:bg-mustard transition-colors">
+            TAP TO ZOOM
+          </span>
+        </figcaption>
+      </figure>
+
+      <!-- THE SETUP / GAME SPECS RETRO CARD GRID -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="font-arcade text-xs sm:text-sm bg-ink text-cream px-3 py-1 rounded border-2 border-ink">
+            GAME SPECS // THE SETUP
+          </span>
+          <div class="h-1 flex-1 bg-ink rounded-full" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Card 1 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-vermilion border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-vermilion tracking-wide">PRIVATE SPACE</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Private 2nd-floor loft in the heart of Queen West for events and gatherings of up to 50 people.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-tangerine border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-tangerine tracking-wide">BYO OR BAR BELOW</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                You pay only for the space. Bring your own food and drinks, or arrange food and drink from the bar below with advance notice.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-mustard border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-ink tracking-wide">KITCHEN &amp; BAR INCLUDED</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Full use of the illuminated glass-block bar, upright beverage cooler, and working walnut kitchenette included.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-teal border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-teal tracking-wide">ALL GAMES INCLUDED</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Every game is set to free play for your guests&mdash;vintage arcade cabinets, Skee-Ball, pinball, air hockey, retro CRT lounge, and the UV arcade room.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-cobalt border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-cobalt tracking-wide">DEDICATED SOUND SYSTEM</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Plug directly into the loft's dedicated sound system via XLR line-in or connect wirelessly via Bluetooth.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="retro-box bg-white rounded-xl overflow-hidden flex flex-col">
+            <div class="h-2.5 bg-vermilion border-b-2 border-ink"></div>
+            <div class="p-4 sm:p-5 space-y-2 flex-1">
+              <h3 class="font-arcade text-xs sm:text-sm font-bold text-vermilion tracking-wide">DAY &amp; NIGHT</h3>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Available day and night, with custom packages available to fit your event.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 01 // THE ENTRANCEWAY (Side-by-Side on Desktop/Tablet)           -->
+    <!-- ===================================================================== -->
+    <section id="entrance" class="space-y-6">
+      <div class="rainbow-bar h-2 rounded-full border border-ink" aria-hidden="true">
+        <span class="bg-vermilion"></span>
+        <span class="bg-tangerine"></span>
+        <span class="bg-mustard"></span>
+        <span class="bg-teal"></span>
+        <span class="bg-cobalt"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <span class="inline-block font-arcade text-xs bg-vermilion text-white px-3 py-1 rounded border-2 border-ink">
+            ZONE 01
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl text-ink leading-tight">
+            THE ENTRANCEWAY
+          </h2>
+          <p class="text-base sm:text-lg text-ink-soft leading-relaxed">
+            Guests arrive through a bold red-trimmed corridor with classic checkered floors and mid-century geometric art leading straight into the kitchenette and bar.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex md:justify-end">
+          <figure class="w-full md:max-w-[360px] retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+            <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+              <img
+                src="Entrance Hall.jpeg"
+                alt="Entrance Hall with checkered floors and red trim"
+                class="brochure-img"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4EBD4/1E1815?text=Entrance+Hall.jpeg';"
+              >
+            </div>
+            <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+              <strong class="text-ink font-bold">Entrance Hall</strong> &mdash; Checkered tile welcome leading into the walnut kitchenette and main floor.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 02 // BAR & KITCHEN (7 Images)                                   -->
+    <!-- ===================================================================== -->
+    <section id="bar-kitchen" class="space-y-6">
+      <div class="rainbow-bar h-2 rounded-full border border-ink" aria-hidden="true">
+        <span class="bg-vermilion"></span>
+        <span class="bg-tangerine"></span>
+        <span class="bg-mustard"></span>
+        <span class="bg-teal"></span>
+        <span class="bg-cobalt"></span>
+      </div>
+
+      <div class="space-y-3">
+        <span class="inline-block font-arcade text-xs bg-tangerine text-white px-3 py-1 rounded border-2 border-ink">
+          ZONE 02
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl text-ink leading-tight">
+          BAR &amp; KITCHEN
+        </h2>
+        <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-4xl">
+          An illuminated glass-block bar topped with speckled terrazzo stone anchors the north side of the loft, backed by vintage shelving, a Vestaboard quote display, a full beverage fridge, and a working kitchenette.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Bar Facing.jpeg"
+              alt="Glass-Block Bar backlit blue glow beneath speckled terrazzo countertops"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Bar+Facing.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Glass-Block Bar</strong> &mdash; Backlit blue glow beneath custom speckled terrazzo countertops.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Bar Entrance.jpeg"
+              alt="Bar Entrance with red glass pendants and chrome bar stools"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Bar+Entrance.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Bar Entrance</strong> &mdash; Red glass pendants, chrome bar stools, and open sightlines to the arcade.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Bar Area.jpeg"
+              alt="Bar and Beverage Area with upright cooler and Tropic Isle pinball"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Bar+Area.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Bar &amp; Beverage Area</strong> &mdash; Upright beverage cooler, red pendant lighting, and Tropic Isle pinball.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Back Bar Detail.jpeg"
+              alt="Back Bar shelving with vintage boombox and Vestaboard"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Back+Bar+Detail.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Back Bar &amp; Vestaboard</strong> &mdash; Curated shelving, vintage boombox, and custom split-flap display.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Bar Counter Detail.jpeg"
+              alt="Glossy speckled terrazzo bar countertop"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4EBD4/1E1815?text=Bar+Counter+Detail.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Terrazzo Countertop</strong> &mdash; Glossy speckled terrazzo reflecting the loft's neon glow.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Kitchen.jpeg"
+              alt="Full Kitchenette with walnut cabinetry and cooktop"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Kitchen.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Full Kitchenette</strong> &mdash; Walnut cabinetry, black gooseneck faucet, coffee maker, and cooktop.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 7th Image: Full-Width Feature Card -->
+      <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 sm:p-3 cursor-zoom-in" data-lightbox>
+        <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+          <img
+            src="Bar View South.jpeg"
+            alt="South View from the Bar looking through the red archway into the lounge and arcade"
+            class="brochure-img"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x800/F4EBD4/1E1815?text=Bar+View+South.jpeg';"
+          >
+        </div>
+        <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+          <strong class="text-ink font-bold">South View from the Bar</strong> &mdash; Looking straight through the red archway into the lounge and arcade.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 03 // LOUNGE & MAIN ROOM (7 Images)                              -->
+    <!-- ===================================================================== -->
+    <section id="lounge" class="space-y-6">
+      <div class="rainbow-bar h-2 rounded-full border border-ink" aria-hidden="true">
+        <span class="bg-vermilion"></span>
+        <span class="bg-tangerine"></span>
+        <span class="bg-mustard"></span>
+        <span class="bg-teal"></span>
+        <span class="bg-cobalt"></span>
+      </div>
+
+      <div class="space-y-3">
+        <span class="inline-block font-arcade text-xs bg-mustard text-ink px-3 py-1 rounded border-2 border-ink">
+          ZONE 03
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl text-ink leading-tight">
+          LOUNGE &amp; MAIN ROOM
+        </h2>
+        <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-4xl">
+          Warm wood paneling, raised seating nooks, sputnik lighting, and an open main floor give guests plenty of room to mix, mingle, or kick back with a controller.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Retro Lounge.jpeg"
+              alt="Retro Lounge with wood paneling and CRT gaming setup"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Retro+Lounge.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Retro Lounge</strong> &mdash; Classic wood paneling, CRT gaming setup, board games, and lava lamp.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Retro Lounge Detail.jpeg"
+              alt="Vintage plaid sofa with chevron throw and wall-mounted rotary phone"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Retro+Lounge+Detail.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Lounge Seating</strong> &mdash; Vintage plaid sofa, chevron throw, wall-mounted rotary phone, and greenery.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="South lounge.jpeg"
+              alt="South Lounge raised seating nook under a sputnik chandelier"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=South+lounge.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">South Lounge</strong> &mdash; Raised seating nook under a sputnik chandelier beside the arcade wall.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="West Main Room.jpeg"
+              alt="West Main Room with neon VIDEO sign and slatted wood divider"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=West+Main+Room.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">West Main Room</strong> &mdash; Neon VIDEO glow and slatted wood divider framing the retro lounge.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Main Room South.jpeg"
+              alt="Main Room South open floor plan beneath bistro lights and Pachinko neon"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Main+Room+South.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Main Room South</strong> &mdash; Open floor plan beneath bistro lights and Japanese Pachinko neon.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="North East Corner.jpeg"
+              alt="North East Corner with dual Skee-Ball lanes and Whac-A-Mole"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=North+East+Corner.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">North East Corner</strong> &mdash; Dual Skee-Ball lanes and Whac-A-Mole under warm string lights.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 7th Image: Full-Width Feature Card -->
+      <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 sm:p-3 cursor-zoom-in" data-lightbox>
+        <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+          <img
+            src="East Corner.jpeg"
+            alt="East Corner with Boom-A-Rang air hockey beside Skee-Ball lanes"
+            class="brochure-img"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x800/F4EBD4/1E1815?text=East+Corner.jpeg';"
+          >
+        </div>
+        <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+          <strong class="text-ink font-bold">East Corner</strong> &mdash; Boom-A-Rang air hockey tucked right next to the Skee-Ball lanes.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 04 // THE ARCADE (3 Images)                                      -->
+    <!-- ===================================================================== -->
+    <section id="arcade" class="space-y-6">
+      <div class="rainbow-bar h-2 rounded-full border border-ink" aria-hidden="true">
+        <span class="bg-vermilion"></span>
+        <span class="bg-tangerine"></span>
+        <span class="bg-mustard"></span>
+        <span class="bg-teal"></span>
+        <span class="bg-cobalt"></span>
+      </div>
+
+      <div class="space-y-3">
+        <span class="inline-block font-arcade text-xs bg-teal text-white px-3 py-1 rounded border-2 border-ink">
+          ZONE 04
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl text-ink leading-tight">
+          THE ARCADE
+        </h2>
+        <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-4xl">
+          Classic upright cabinets, rare mechanical games, head-to-head racers, and vintage pinball&mdash;all set to free play for your entire event.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Pin Insert.jpeg"
+              alt="Tropic Isle vintage mid-century pinball machine"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Pin+Insert.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Tropic Isle Pinball</strong> &mdash; Vintage mid-century pinball surrounded by tropical foliage.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Game Detail.jpeg"
+              alt="Fire Escape and Ice Cold Beer mechanical skill games"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Game+Detail.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Fire Escape &amp; Ice Cold Beer</strong> &mdash; Rare mechanical skill games glowing along the arcade row.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="Game Detail 2.jpeg"
+              alt="Street Fighter II Champion Edition and head-to-head Cruis'n USA"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=Game+Detail+2.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Fighters &amp; Racers</strong> &mdash; Street Fighter II Champion Edition and head-to-head Cruis'n USA.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZONE 05 // THE UV ROOM (Dark-Indigo Blacklight Header + 4 Images)     -->
+    <!-- ===================================================================== -->
+    <section id="uv-room" class="space-y-6">
+      <!-- Playful Blacklight-Accented Header Banner -->
+      <div class="retro-box bg-uvdark text-cream rounded-xl p-5 sm:p-7 space-y-3 relative overflow-hidden">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-block font-arcade text-xs bg-uvglow text-white px-3 py-1 rounded border-2 border-uvcyan">
+            ZONE 05 // BLACKLIGHT ARCADE
+          </span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl text-uvcyan tracking-wide drop-shadow-[2px_2px_0px_#B5179E]">
+          THE UV ROOM
+        </h2>
+        <p class="text-base sm:text-lg text-cream/90 leading-relaxed max-w-4xl">
+          Slip past the exposed brick wall, vintage Donkey Kong cabinet, and beaded sunset curtain into a glowing blacklight arcade packed with pinball machines, Guitar Hero, and Atari Pong.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="UV Room Entrance.jpeg"
+              alt="UV Room Entrance with marquee arrow, brick wall, and beaded sunset doorway"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=UV+Room+Entrance.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">UV Room Entrance</strong> &mdash; Marquee arrow, brick wall, and beaded sunset doorway.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="UV Room Entrance Detail.jpeg"
+              alt="Donkey Kong cabinet guarding the entrance to the blacklight room"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/F4EBD4/1E1815?text=UV+Room+Entrance+Detail.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">Donkey Kong &amp; Brick Entry</strong> &mdash; Classic upright cabinet guarding the entrance to the blacklight room.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="UV Room West.jpeg"
+              alt="UV Room West with Atari Pong coffee tables, Guitar Hero Arcade, and glowing star carpet"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=UV+Room+West.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">UV Room West</strong> &mdash; Atari Pong coffee tables, Guitar Hero Arcade, and glowing star carpet.
+          </figcaption>
+        </figure>
+
+        <figure class="retro-box retro-box-interactive bg-white rounded-xl p-2.5 cursor-zoom-in" data-lightbox>
+          <div class="border-2 border-ink rounded-lg overflow-hidden bg-cream-warm">
+            <img
+              src="UV Room East.jpeg"
+              alt="UV Room East full row of blacklight pinball machines"
+              class="brochure-img"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F4EBD4/1E1815?text=UV+Room+East.jpeg';"
+            >
+          </div>
+          <figcaption class="pt-2.5 px-1 text-xs sm:text-sm text-ink-soft leading-snug">
+            <strong class="text-ink font-bold">UV Room East</strong> &mdash; Full row of blacklight pinball machines under neon geometric murals.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Retro Footer -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-4 space-y-5">
+    <div class="rainbow-bar h-2 rounded-full border border-ink" aria-hidden="true">
+      <span class="bg-vermilion"></span>
+      <span class="bg-tangerine"></span>
+      <span class="bg-mustard"></span>
+      <span class="bg-teal"></span>
+      <span class="bg-cobalt"></span>
+    </div>
+    <p class="text-center font-arcade text-xs sm:text-sm tracking-widest text-ink">
+      THE LOFT &bull; QUEEN WEST, TORONTO
+    </p>
+  </footer>
+
+  <!-- Interactive Full-Screen Lightbox Modal (Prev/Next, Keyboard & Touch Swipe) -->
+  <div
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Expanded photograph view"
+    class="fixed inset-0 z-50 hidden bg-ink/95 backdrop-blur-sm p-3 sm:p-6 flex flex-col items-center justify-center"
+  >
+    <div class="w-full max-w-6xl flex flex-col items-center gap-3">
+      <!-- Top Controls Bar -->
+      <div class="w-full flex items-center justify-between gap-2">
+        <span id="lightbox-counter" class="font-arcade text-xs text-mustard">1 / 23</span>
+        <div class="flex items-center gap-2">
+          <button
+            id="lightbox-prev"
+            type="button"
+            aria-label="Previous photo"
+            class="retro-pill bg-cream hover:bg-mustard text-ink font-arcade text-xs px-3 py-2 rounded-md"
+          >
+            &larr; PREV
+          </button>
+          <button
+            id="lightbox-next"
+            type="button"
+            aria-label="Next photo"
+            class="retro-pill bg-cream hover:bg-mustard text-ink font-arcade text-xs px-3 py-2 rounded-md"
+          >
+            NEXT &rarr;
+          </button>
+          <button
+            id="lightbox-close"
+            type="button"
+            aria-label="Close lightbox"
+            class="retro-pill bg-vermilion hover:bg-tangerine text-white font-arcade text-xs px-3.5 py-2 rounded-md"
+          >
+            CLOSE &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Uncropped Image Frame -->
+      <div id="lightbox-stage" class="bg-cream p-2 sm:p-3 rounded-xl border-2 border-ink max-w-full">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-w-full max-h-[74vh] w-auto h-auto object-contain block mx-auto rounded-md"
+        >
+      </div>
+
+      <!-- Caption -->
+      <p id="lightbox-caption" class="text-center text-xs sm:text-sm text-cream max-w-2xl leading-relaxed px-2"></p>
+    </div>
+  </div>
+
+  <!-- Lightbox Navigation & Touch Swipe Script -->
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      const closeBtn = document.getElementById('lightbox-close');
+      const figures = Array.from(document.querySelectorAll('figure[data-lightbox]'));
+
+      let currentIndex = 0;
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      function getCaption(fig) {
+        const cap = fig.querySelector('figcaption');
+        const img = fig.querySelector('img');
+        if (!cap) return img ? img.alt : '';
+        return cap.innerText.replace(/TAP TO ZOOM/i, '').trim();
+      }
+
+      function showImage(index) {
+        if (!figures.length) return;
+        currentIndex = (index + figures.length) % figures.length;
+        const fig = figures[currentIndex];
+        const img = fig.querySelector('img');
+        if (!img) return;
+
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || '';
+        lightboxCaption.textContent = getCaption(fig);
+        lightboxCounter.textContent = (currentIndex + 1) + ' / ' + figures.length;
+      }
+
+      function openLightbox(index) {
+        showImage(index);
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      figures.forEach(function (fig, idx) {
+        fig.addEventListener('click', function () {
+          openLightbox(idx);
+        });
+      });
+
+      prevBtn.addEventListener('click', function () {
+        showImage(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        showImage(currentIndex + 1);
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      // Close when clicking the dark backdrop
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard navigation (Escape, Left/Right arrows)
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      });
+
+      // Touch swipe navigation for mobile
+      lightbox.addEventListener('touchstart', function (e) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchStartX = e.changedTouches[0].screenX;
+        }
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', function (e) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchEndX - touchStartX;
+          if (Math.abs(diff) > 45) {
+            if (diff < 0) {
+              showImage(currentIndex + 1);
+            } else {
+              showImage(currentIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
